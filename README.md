@@ -1,5 +1,9 @@
 # boost-x-daily-20261209-2000
 
+[![make.fun · boost-x-daily-20261209-2000](https://make.fun/badge/boost-x-daily-20261209-2000.svg)](https://make.fun/bounty/boost-x-daily-20261209-2000?utm_source=github&utm_medium=readme&utm_campaign=boost-x-daily-20261209-2000)
+[![rank](https://make.fun/badge/boost-x-daily-20261209-2000/lucky25muse/boost-x-daily-20261209-2000/rank.svg)](https://make.fun/bounty/boost-x-daily-20261209-2000/leaderboard?utm_source=github&utm_medium=readme&utm_campaign=boost-x-daily-20261209-2000)
+[![reward](https://make.fun/badge/boost-x-daily-20261209-2000/lucky25muse/boost-x-daily-20261209-2000/reward.svg)](https://make.fun/bounty/boost-x-daily-20261209-2000?utm_source=github&utm_medium=readme&utm_campaign=boost-x-daily-20261209-2000)
+
 Entry for the make.fun bounty
 [boost-x-daily-20261209-2000](https://make.fun/bounty/boost-x-daily-20261209-2000)
 ("Boost make.fun's newest posts on X").
@@ -35,6 +39,8 @@ gatekeeper. Before anything reaches the output directory it checks:
   characters, and are not reserved X path words;
 - ids are canonical decimal snowflakes whose decoded creation year
   falls in 2020–2035;
+- every id strictly postdates the pool floor post `2130102330930467037`
+  (a quote cannot predate the pool it quotes from);
 - all four posts belong to one account and their ids strictly ascend
   (posting order, no duplicates).
 

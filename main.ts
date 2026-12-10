@@ -24,6 +24,11 @@ const RESERVED = new Set([
 const EPOCH_MS = 1288834974657n;
 const MIN_YEAR = 2020;
 const MAX_YEAR = 2035;
+// The bounty's pool floor post. A quote post cannot predate the pool
+// it quotes from, so every manifest id must sit strictly above the
+// floor's snowflake; snowflake order is creation order, so a plain
+// integer comparison is also a time comparison.
+const POOL_FLOOR_ID = 2130102330930467037n;
 
 function fail(reason) {
   process.stderr.write(`manifest refused: ${reason}\n`);
@@ -79,6 +84,9 @@ function vetId(idText, slot) {
   const year = new Date(createdMs).getUTCFullYear();
   if (year < MIN_YEAR || year > MAX_YEAR) {
     fail(`${where}: post id ${idText} decodes to year ${year}, outside ${MIN_YEAR}..${MAX_YEAR}`);
+  }
+  if (id <= POOL_FLOOR_ID) {
+    fail(`${where}: post id ${idText} does not postdate the pool floor ${POOL_FLOOR_ID}`);
   }
   return id;
 }
